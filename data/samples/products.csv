@@ -1,0 +1,13 @@
+product_id,product_name,category,list_price,unit_cost
+P001,Aero Wireless Earbuds,Audio,79.0,38.0
+P002,Nimbus Smart Speaker,Audio,129.0,70.0
+P003,Pulse Over-Ear Headphones,Audio,199.0,96.0
+P004,Vector 14 Laptop,Computers,1149.0,860.0
+P005,Vector 16 Pro Laptop,Computers,1899.0,1390.0
+P006,Orbit 27 Monitor,Computers,329.0,205.0
+P007,Glide Mechanical Keyboard,Accessories,109.0,48.0
+P008,Glide Wireless Mouse,Accessories,49.0,19.0
+P009,Volt 65W Charger,Accessories,39.0,14.0
+P010,Lumen Smart Bulb 4-pack,Smart Home,59.0,27.0
+P011,Sentry Video Doorbell,Smart Home,179.0,101.0
+P012,Therma Smart Thermostat,Smart Home,229.0,128.0

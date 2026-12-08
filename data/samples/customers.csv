@@ -1,0 +1,301 @@
+customer_id,customer_name,segment,city,signup_date
+C0001,Brightline Müller Studio,Small Business,Philadelphia,2022-03-19
+C0002,Mateo Tanaka,Consumer,St. Louis,2023-10-08
+C0003,Ravi Chen,Consumer,Philadelphia,2022-06-14
+C0004,Copperleaf Silva Studio,Small Business,San Francisco,2023-02-10
+C0005,Nina Okafor,Consumer,Minneapolis,2022-09-07
+C0006,Northwind Clark Studio,Small Business,Miami,2023-02-06
+C0007,Summit Brown Studio,Small Business,Chicago,2023-03-25
+C0008,Omar Johnson,Consumer,Los Angeles,2022-11-26
+C0009,Priya Brown,Consumer,Atlanta,2023-12-18
+C0010,Liam Smith,Consumer,Philadelphia,2023-05-24
+C0011,Kenji Johnson,Consumer,San Francisco,2022-03-29
+C0012,Harborview Chen Studio,Small Business,San Francisco,2024-03-19
+C0013,Harborview Nguyen Studio,Small Business,Chicago,2023-12-26
+C0014,Brightline Johnson Studio,Small Business,Los Angeles,2022-09-07
+C0015,Alex Garcia,Consumer,New York,2022-08-09
+C0016,Harborview Lopez Studio,Small Business,Philadelphia,2022-03-13
+C0017,Northwind Lopez Studio,Small Business,New York,2023-12-17
+C0018,Grace Smith,Consumer,Boston,2022-09-06
+C0019,Harborview Kim Studio,Small Business,Atlanta,2024-02-10
+C0020,Jordan Lopez,Consumer,Los Angeles,2023-03-31
+C0021,Brightline Okafor Studio,Small Business,New York,2022-10-17
+C0022,Zara Johnson,Consumer,Minneapolis,2023-09-20
+C0023,Omar Nguyen,Consumer,Philadelphia,2023-03-24
+C0024,Carlos Rossi,Consumer,Dallas,2023-09-08
+C0025,Liam Garcia,Consumer,Detroit,2022-11-02
+C0026,Brightline Khan Corp,Enterprise,Los Angeles,2023-11-19
+C0027,Atlas Silva Studio,Small Business,San Francisco,2023-10-26
+C0028,Jordan Brown,Consumer,Denver,2023-09-26
+C0029,Ravi Nguyen,Consumer,Philadelphia,2023-02-21
+C0030,Meridian Silva Studio,Small Business,Seattle,2022-10-05
+C0031,Kenji Kim,Consumer,Seattle,2023-11-13
+C0032,Mei Rossi,Consumer,New York,2023-08-18
+C0033,Zara Nguyen,Consumer,Philadelphia,2022-09-27
+C0034,Kenji Lopez,Consumer,Atlanta,2022-09-23
+C0035,Brightline Tanaka Corp,Enterprise,New York,2022-02-28
+C0036,Noah Haddad,Consumer,Boston,2022-05-25
+C0037,Grace Rossi,Consumer,Dallas,2023-05-06
+C0038,Aisha Okafor,Consumer,Detroit,2022-01-09
+C0039,Liam Garcia,Consumer,Philadelphia,2023-08-23
+C0040,Mateo Johnson,Consumer,Los Angeles,2024-04-24
+C0041,Grace Smith,Consumer,Denver,2022-08-01
+C0042,Liam Okafor,Consumer,Miami,2023-02-19
+C0043,Kenji Khan,Consumer,Kansas City,2023-07-14
+C0044,Mei Nguyen,Consumer,Denver,2023-04-25
+C0045,Mei Müller,Consumer,St. Louis,2022-03-23
+C0046,Bluepeak Singh Studio,Small Business,Denver,2023-02-27
+C0047,Brightline Chen Studio,Small Business,San Francisco,2024-03-08
+C0048,Northwind Haddad Studio,Small Business,Atlanta,2024-05-02
+C0049,Nina Nguyen,Consumer,San Francisco,2023-11-04
+C0050,Alex Nguyen,Consumer,San Francisco,2022-09-10
+C0051,Brightline Singh Studio,Small Business,Denver,2023-01-26
+C0052,Fatima Garcia,Consumer,Miami,2022-01-17
+C0053,Omar Ali,Consumer,Boston,2023-11-21
+C0054,Alex Johnson,Consumer,Los Angeles,2022-03-17
+C0055,Emma Haddad,Consumer,Minneapolis,2022-03-14
+C0056,Ravi Ali,Consumer,Philadelphia,2022-10-10
+C0057,Sofia Patel,Consumer,Kansas City,2023-06-22
+C0058,Atlas Garcia Studio,Small Business,Minneapolis,2023-11-05
+C0059,Bluepeak Haddad Corp,Enterprise,Philadelphia,2023-10-27
+C0060,Ethan Patel,Consumer,San Francisco,2023-08-21
+C0061,Brightline Smith Studio,Small Business,Seattle,2022-10-28
+C0062,Zara Novak,Consumer,Seattle,2022-09-18
+C0063,Jordan Ali,Consumer,Philadelphia,2024-05-16
+C0064,Fatima Smith,Consumer,Miami,2024-06-14
+C0065,Harborview Kim Studio,Small Business,Minneapolis,2023-03-04
+C0066,Liam Rossi,Consumer,San Francisco,2024-04-11
+C0067,Bluepeak Khan Corp,Enterprise,Chicago,2023-06-04
+C0068,Mateo Kim,Consumer,Chicago,2022-06-25
+C0069,Ravi Ali,Consumer,Boston,2023-12-24
+C0070,Mateo Müller,Consumer,Philadelphia,2023-12-15
+C0071,Nina Smith,Consumer,Chicago,2022-07-25
+C0072,Fatima Patel,Consumer,Boston,2022-01-07
+C0073,Priya Okafor,Consumer,Chicago,2022-04-07
+C0074,Harborview Okafor Corp,Enterprise,Detroit,2023-12-22
+C0075,Copperleaf Tanaka Corp,Enterprise,Seattle,2023-07-20
+C0076,Harborview Singh Studio,Small Business,Minneapolis,2022-10-18
+C0077,Atlas Chen Studio,Small Business,Boston,2023-09-10
+C0078,Noah Brown,Consumer,Minneapolis,2022-05-29
+C0079,Ravi Chen,Consumer,Atlanta,2023-10-26
+C0080,Carlos Khan,Consumer,Los Angeles,2023-12-15
+C0081,Atlas Rossi Corp,Enterprise,Boston,2023-02-19
+C0082,Ironclad Okafor Studio,Small Business,Seattle,2023-05-13
+C0083,Bluepeak Johnson Studio,Small Business,Atlanta,2022-02-01
+C0084,Keystone Garcia Studio,Small Business,Seattle,2024-05-07
+C0085,Emma Kim,Consumer,Los Angeles,2023-04-16
+C0086,Mei Okafor,Consumer,Kansas City,2023-01-02
+C0087,Keystone Haddad Studio,Small Business,San Francisco,2022-03-23
+C0088,Ravi Novak,Consumer,Chicago,2022-05-31
+C0089,Sofia Brown,Consumer,Boston,2023-09-04
+C0090,Copperleaf Brown Studio,Small Business,Seattle,2022-08-01
+C0091,Atlas Garcia Corp,Enterprise,Chicago,2023-10-12
+C0092,Keystone Tanaka Studio,Small Business,Philadelphia,2022-07-07
+C0093,Ethan Tanaka,Consumer,Denver,2023-07-26
+C0094,Liam Nguyen,Consumer,Atlanta,2024-05-15
+C0095,Atlas Chen Corp,Enterprise,Philadelphia,2022-04-26
+C0096,Aisha Tanaka,Consumer,Kansas City,2023-07-06
+C0097,Alex Johnson,Consumer,St. Louis,2024-02-01
+C0098,Nina Novak,Consumer,San Francisco,2022-04-21
+C0099,Ravi Patel,Consumer,Seattle,2022-03-28
+C0100,Keystone Brown Studio,Small Business,Dallas,2022-10-11
+C0101,Mateo Tanaka,Consumer,Denver,2023-05-06
+C0102,Meridian Khan Corp,Enterprise,Los Angeles,2023-12-02
+C0103,Alex Ali,Consumer,Kansas City,2022-05-03
+C0104,Nina Patel,Consumer,Denver,2022-08-10
+C0105,Ethan Nguyen,Consumer,Los Angeles,2022-01-14
+C0106,Northwind Patel Studio,Small Business,Chicago,2022-05-21
+C0107,Grace Smith,Consumer,Los Angeles,2022-09-17
+C0108,Grace Haddad,Consumer,Los Angeles,2022-04-19
+C0109,Brightline Patel Studio,Small Business,San Francisco,2023-02-15
+C0110,Ravi Johnson,Consumer,Boston,2023-05-09
+C0111,Harborview Johnson Studio,Small Business,Chicago,2022-02-17
+C0112,Ravi Clark,Consumer,Seattle,2023-11-06
+C0113,Alex Patel,Consumer,Los Angeles,2022-07-17
+C0114,Summit Kim Studio,Small Business,Chicago,2023-11-25
+C0115,Copperleaf Tanaka Corp,Enterprise,Boston,2022-08-18
+C0116,Carlos Haddad,Consumer,Chicago,2023-05-03
+C0117,Fatima Novak,Consumer,Los Angeles,2023-02-03
+C0118,Olivia Silva,Consumer,Boston,2024-04-02
+C0119,Omar Khan,Consumer,Chicago,2022-03-26
+C0120,Noah Novak,Consumer,Seattle,2024-05-24
+C0121,Omar Lopez,Consumer,Chicago,2023-06-26
+C0122,Sofia Brown,Consumer,New York,2022-05-14
+C0123,Emma Johnson,Consumer,Boston,2023-05-08
+C0124,Ironclad Tanaka Studio,Small Business,Dallas,2022-11-05
+C0125,Ravi Chen,Consumer,Seattle,2024-05-15
+C0126,Bluepeak Haddad Studio,Small Business,Kansas City,2024-02-05
+C0127,Carlos Rossi,Consumer,Los Angeles,2023-04-13
+C0128,Priya Kim,Consumer,Detroit,2024-02-21
+C0129,Emma Rossi,Consumer,Atlanta,2023-03-15
+C0130,Omar Patel,Consumer,Los Angeles,2023-01-29
+C0131,Atlas Nguyen Studio,Small Business,Dallas,2022-08-04
+C0132,Ravi Clark,Consumer,Miami,2022-03-10
+C0133,Atlas Ali Studio,Small Business,Miami,2022-05-10
+C0134,Liam Patel,Consumer,San Francisco,2023-08-31
+C0135,Mateo Nguyen,Consumer,Detroit,2023-01-11
+C0136,Ironclad Okafor Corp,Enterprise,Philadelphia,2023-12-23
+C0137,Ethan Chen,Consumer,New York,2022-10-23
+C0138,Brightline Brown Studio,Small Business,New York,2024-04-07
+C0139,Omar Patel,Consumer,Denver,2023-07-23
+C0140,Grace Lopez,Consumer,Boston,2023-10-13
+C0141,Ethan Okafor,Consumer,Dallas,2024-02-08
+C0142,Atlas Tanaka Studio,Small Business,San Francisco,2023-07-07
+C0143,Nina Rossi,Consumer,Philadelphia,2024-04-18
+C0144,Olivia Müller,Consumer,Seattle,2022-11-29
+C0145,Bluepeak Müller Corp,Enterprise,Boston,2022-12-12
+C0146,Ravi Garcia,Consumer,Boston,2022-01-20
+C0147,Summit Nguyen Corp,Enterprise,Seattle,2022-01-08
+C0148,Kenji Haddad,Consumer,Minneapolis,2023-09-14
+C0149,Emma Patel,Consumer,New York,2023-01-09
+C0150,Atlas Clark Studio,Small Business,Seattle,2023-12-24
+C0151,Olivia Haddad,Consumer,Los Angeles,2023-04-09
+C0152,Brightline Müller Corp,Enterprise,San Francisco,2022-03-08
+C0153,Meridian Lopez Studio,Small Business,Boston,2024-05-15
+C0154,Bluepeak Khan Corp,Enterprise,St. Louis,2024-01-10
+C0155,Northwind Garcia Studio,Small Business,Atlanta,2022-09-25
+C0156,Harborview Clark Studio,Small Business,Boston,2024-02-13
+C0157,Northwind Tanaka Corp,Enterprise,New York,2023-08-08
+C0158,Fatima Haddad,Consumer,Los Angeles,2023-02-05
+C0159,Grace Patel,Consumer,Atlanta,2022-11-29
+C0160,Meridian Tanaka Studio,Small Business,Los Angeles,2022-01-08
+C0161,Summit Patel Studio,Small Business,San Francisco,2024-03-28
+C0162,Brightline Patel Studio,Small Business,Seattle,2024-05-06
+C0163,Atlas Silva Studio,Small Business,Detroit,2023-09-22
+C0164,Brightline Müller Studio,Small Business,Dallas,2023-04-17
+C0165,Atlas Lopez Studio,Small Business,Dallas,2023-02-09
+C0166,Nina Nguyen,Consumer,Denver,2023-09-04
+C0167,Noah Okafor,Consumer,Los Angeles,2023-04-26
+C0168,Ravi Garcia,Consumer,Boston,2022-04-18
+C0169,Atlas Lopez Corp,Enterprise,Seattle,2022-02-24
+C0170,Summit Garcia Corp,Enterprise,Boston,2022-04-03
+C0171,Emma Patel,Consumer,Minneapolis,2022-09-29
+C0172,Brightline Silva Studio,Small Business,Miami,2024-03-09
+C0173,Keystone Khan Studio,Small Business,Philadelphia,2022-11-09
+C0174,Nina Haddad,Consumer,Dallas,2022-10-03
+C0175,Meridian Ali Studio,Small Business,New York,2022-01-23
+C0176,Mei Nguyen,Consumer,Miami,2022-11-09
+C0177,Fatima Tanaka,Consumer,Philadelphia,2023-06-11
+C0178,Omar Clark,Consumer,Philadelphia,2023-06-15
+C0179,Ironclad Tanaka Studio,Small Business,Denver,2023-02-28
+C0180,Noah Ali,Consumer,Detroit,2022-10-15
+C0181,Jordan Patel,Consumer,Philadelphia,2024-04-24
+C0182,Priya Smith,Consumer,Chicago,2023-05-30
+C0183,Zara Rossi,Consumer,New York,2022-02-12
+C0184,Zara Kim,Consumer,Miami,2024-03-19
+C0185,Sofia Chen,Consumer,Dallas,2022-07-27
+C0186,Noah Müller,Consumer,Chicago,2022-05-27
+C0187,Alex Rossi,Consumer,Boston,2023-01-05
+C0188,Copperleaf Khan Studio,Small Business,San Francisco,2022-07-26
+C0189,Nina Ali,Consumer,New York,2022-10-28
+C0190,Sofia Patel,Consumer,Kansas City,2023-03-22
+C0191,Meridian Patel Studio,Small Business,Chicago,2022-10-15
+C0192,Keystone Nguyen Corp,Enterprise,Chicago,2024-01-05
+C0193,Sofia Smith,Consumer,Seattle,2022-03-21
+C0194,Sofia Patel,Consumer,Los Angeles,2022-09-10
+C0195,Nina Tanaka,Consumer,Detroit,2024-06-14
+C0196,Emma Brown,Consumer,Kansas City,2024-05-21
+C0197,Atlas Okafor Corp,Enterprise,Atlanta,2022-05-14
+C0198,Ironclad Smith Studio,Small Business,Seattle,2023-04-09
+C0199,Nina Patel,Consumer,Minneapolis,2023-10-25
+C0200,Olivia Johnson,Consumer,Detroit,2024-01-31
+C0201,Bluepeak Müller Studio,Small Business,Dallas,2022-05-14
+C0202,Olivia Ali,Consumer,Chicago,2022-02-24
+C0203,Fatima Patel,Consumer,Denver,2024-04-11
+C0204,Summit Garcia Corp,Enterprise,Philadelphia,2023-05-31
+C0205,Bluepeak Novak Studio,Small Business,New York,2022-06-14
+C0206,Jordan Khan,Consumer,Boston,2022-11-06
+C0207,Northwind Lopez Studio,Small Business,Chicago,2022-05-21
+C0208,Meridian Novak Studio,Small Business,Dallas,2022-06-16
+C0209,Ravi Johnson,Consumer,Seattle,2023-11-18
+C0210,Bluepeak Silva Studio,Small Business,Kansas City,2024-04-11
+C0211,Aisha Singh,Consumer,Seattle,2023-01-21
+C0212,Olivia Chen,Consumer,St. Louis,2022-05-25
+C0213,Fatima Nguyen,Consumer,Denver,2023-09-06
+C0214,Ironclad Smith Studio,Small Business,Kansas City,2022-11-05
+C0215,Meridian Chen Studio,Small Business,Seattle,2023-01-07
+C0216,Copperleaf Tanaka Studio,Small Business,Seattle,2024-05-04
+C0217,Olivia Müller,Consumer,St. Louis,2024-02-15
+C0218,Noah Johnson,Consumer,Chicago,2023-02-15
+C0219,Harborview Johnson Corp,Enterprise,Miami,2024-04-18
+C0220,Liam Novak,Consumer,Dallas,2023-05-30
+C0221,Emma Haddad,Consumer,Seattle,2023-03-30
+C0222,Aisha Chen,Consumer,Atlanta,2023-11-24
+C0223,Alex Rossi,Consumer,Los Angeles,2022-01-22
+C0224,Sofia Tanaka,Consumer,Detroit,2023-06-10
+C0225,Grace Nguyen,Consumer,Minneapolis,2023-03-07
+C0226,Jordan Patel,Consumer,Dallas,2022-01-08
+C0227,Meridian Brown Corp,Enterprise,San Francisco,2024-03-06
+C0228,Liam Tanaka,Consumer,Miami,2022-09-29
+C0229,Meridian Clark Corp,Enterprise,St. Louis,2022-11-16
+C0230,Omar Rossi,Consumer,Minneapolis,2022-07-20
+C0231,Mateo Novak,Consumer,Seattle,2022-12-29
+C0232,Sofia Nguyen,Consumer,Miami,2022-04-07
+C0233,Mateo Khan,Consumer,Seattle,2024-02-03
+C0234,Alex Tanaka,Consumer,San Francisco,2022-02-08
+C0235,Ironclad Müller Corp,Enterprise,Chicago,2023-10-17
+C0236,Kenji Nguyen,Consumer,Seattle,2023-08-09
+C0237,Nina Johnson,Consumer,Miami,2022-05-01
+C0238,Copperleaf Singh Studio,Small Business,Atlanta,2023-10-10
+C0239,Alex Haddad,Consumer,Detroit,2022-03-08
+C0240,Ironclad Brown Studio,Small Business,Boston,2023-02-11
+C0241,Aisha Garcia,Consumer,New York,2022-11-20
+C0242,Harborview Clark Corp,Enterprise,New York,2022-05-13
+C0243,Mei Khan,Consumer,Chicago,2024-02-26
+C0244,Alex Rossi,Consumer,Kansas City,2024-04-03
+C0245,Ravi Singh,Consumer,New York,2023-08-18
+C0246,Harborview Johnson Corp,Enterprise,Seattle,2022-11-30
+C0247,Olivia Rossi,Consumer,Denver,2023-05-19
+C0248,Olivia Novak,Consumer,Los Angeles,2022-02-18
+C0249,Ironclad Haddad Studio,Small Business,Minneapolis,2023-04-23
+C0250,Copperleaf Clark Studio,Small Business,Chicago,2022-09-10
+C0251,Zara Garcia,Consumer,New York,2023-01-26
+C0252,Bluepeak Haddad Studio,Small Business,Atlanta,2023-08-06
+C0253,Summit Ali Studio,Small Business,Boston,2023-08-16
+C0254,Ravi Rossi,Consumer,Denver,2023-05-16
+C0255,Copperleaf Patel Studio,Small Business,Seattle,2024-06-08
+C0256,Ironclad Clark Studio,Small Business,Seattle,2023-02-12
+C0257,Summit Haddad Studio,Small Business,Dallas,2023-10-06
+C0258,Harborview Lopez Studio,Small Business,Philadelphia,2022-05-15
+C0259,Liam Silva,Consumer,Kansas City,2022-06-20
+C0260,Sofia Silva,Consumer,New York,2022-08-21
+C0261,Jordan Ali,Consumer,Seattle,2023-10-22
+C0262,Ethan Nguyen,Consumer,Miami,2022-05-27
+C0263,Keystone Ali Studio,Small Business,Atlanta,2022-06-04
+C0264,Fatima Khan,Consumer,Detroit,2022-09-10
+C0265,Keystone Singh Corp,Enterprise,Detroit,2023-05-07
+C0266,Atlas Khan Corp,Enterprise,Seattle,2022-10-04
+C0267,Ravi Chen,Consumer,St. Louis,2023-02-01
+C0268,Mateo Müller,Consumer,Boston,2024-05-16
+C0269,Ethan Müller,Consumer,Denver,2022-10-23
+C0270,Noah Novak,Consumer,Boston,2024-01-02
+C0271,Grace Haddad,Consumer,St. Louis,2022-10-12
+C0272,Keystone Tanaka Corp,Enterprise,Los Angeles,2022-07-29
+C0273,Olivia Smith,Consumer,Boston,2023-06-30
+C0274,Sofia Lopez,Consumer,Dallas,2022-11-23
+C0275,Fatima Müller,Consumer,San Francisco,2023-05-29
+C0276,Sofia Tanaka,Consumer,Miami,2022-05-01
+C0277,Kenji Garcia,Consumer,Seattle,2022-04-14
+C0278,Keystone Nguyen Corp,Enterprise,Minneapolis,2022-01-24
+C0279,Fatima Clark,Consumer,Denver,2023-07-24
+C0280,Carlos Khan,Consumer,Los Angeles,2023-03-05
+C0281,Atlas Okafor Studio,Small Business,Chicago,2023-06-03
+C0282,Carlos Singh,Consumer,Philadelphia,2022-09-23
+C0283,Northwind Clark Studio,Small Business,Kansas City,2022-01-29
+C0284,Jordan Clark,Consumer,San Francisco,2022-10-16
+C0285,Carlos Kim,Consumer,Philadelphia,2022-11-28
+C0286,Olivia Okafor,Consumer,Los Angeles,2024-03-26
+C0287,Carlos Johnson,Consumer,Miami,2023-10-06
+C0288,Fatima Garcia,Consumer,St. Louis,2023-05-28
+C0289,Liam Singh,Consumer,Chicago,2022-09-10
+C0290,Priya Silva,Consumer,Detroit,2024-02-05
+C0291,Mateo Okafor,Consumer,San Francisco,2022-11-04
+C0292,Fatima Okafor,Consumer,Seattle,2023-05-13
+C0293,Brightline Chen Studio,Small Business,Detroit,2023-05-07
+C0294,Carlos Singh,Consumer,Los Angeles,2023-04-30
+C0295,Noah Smith,Consumer,Atlanta,2023-07-17
+C0296,Atlas Kim Studio,Small Business,Chicago,2022-10-31
+C0297,Priya Chen,Consumer,Los Angeles,2023-09-22
+C0298,Mei Silva,Consumer,Seattle,2024-04-06
+C0299,Keystone Müller Studio,Small Business,Denver,2023-02-14
+C0300,Omar Khan,Consumer,Los Angeles,2022-08-15

@@ -1,0 +1,84 @@
+[
+  {
+    "id": "top_region",
+    "turns": ["Which region generated the highest revenue?"],
+    "checks": [
+      {"type": "entity", "sql": "SELECT region FROM sales GROUP BY 1 ORDER BY SUM(revenue) DESC LIMIT 1"},
+      {"type": "number", "sql": "SELECT SUM(revenue) FROM sales WHERE lower(region) = 'west'", "rel_tol": 0.02},
+      {"type": "tool", "tool": "run_sql"},
+      {"type": "reasoning"}
+    ]
+  },
+  {
+    "id": "monthly_trend",
+    "turns": ["Show monthly sales trends."],
+    "checks": [
+      {"type": "tool", "tool": "create_chart", "args": {"chart_type": ["line", "area"]}},
+      {"type": "contains_any", "values": ["November", "December", "Nov", "Dec", "holiday", "season"]}
+    ]
+  },
+  {
+    "id": "underperforming",
+    "turns": ["Which products are underperforming?"],
+    "checks": [
+      {"type": "entity", "sql": "SELECT p.product_name FROM sales s JOIN products p USING (product_id) GROUP BY 1 ORDER BY SUM(CASE WHEN year(order_date) = 2025 THEN revenue ELSE 0 END) / NULLIF(SUM(CASE WHEN year(order_date) = 2024 THEN revenue ELSE 0 END), 0) ASC LIMIT 1"},
+      {"type": "reasoning"}
+    ]
+  },
+  {
+    "id": "top5_customers",
+    "turns": ["What are the top five customers?"],
+    "checks": [
+      {"type": "entities", "sql": "SELECT c.customer_name, c.customer_id FROM sales s JOIN customers c USING (customer_id) GROUP BY 1, 2 ORDER BY SUM(s.revenue) DESC LIMIT 5", "min_recall": 0.8}
+    ]
+  },
+  {
+    "id": "sql_generation",
+    "turns": ["Generate SQL for total revenue by product category."],
+    "checks": [
+      {"type": "contains_any", "values": ["```sql"]},
+      {"type": "contains_any", "values": ["JOIN", "join"]},
+      {"type": "number", "sql": "SELECT SUM(s.revenue) FROM sales s JOIN products p USING (product_id) GROUP BY p.category ORDER BY 1 DESC LIMIT 1", "rel_tol": 0.02}
+    ]
+  },
+  {
+    "id": "anomalies",
+    "turns": ["Detect anomalies in the dataset."],
+    "checks": [
+      {"type": "tool", "tool": "detect_anomalies"},
+      {"type": "contains_any", "values": ["2025-07", "July 2025", "Jul 2025", "July 14", "615", "480", "350", "2024-09", "September 2024"]}
+    ]
+  },
+  {
+    "id": "follow_up_context",
+    "turns": ["What was the total revenue in 2025?", "How does that compare with 2024, in percent?"],
+    "checks": [
+      {"type": "number", "turn": 0, "sql": "SELECT SUM(revenue) FROM sales WHERE year(order_date) = 2025", "rel_tol": 0.01},
+      {"type": "number", "turn": 1, "sql": "SELECT (SUM(revenue) FILTER (WHERE year(order_date) = 2025) / SUM(revenue) FILTER (WHERE year(order_date) = 2024) - 1) * 100 FROM sales", "abs_tol": 1.0}
+    ]
+  },
+  {
+    "id": "data_quality",
+    "turns": ["Are there any data quality issues I should know about?"],
+    "checks": [
+      {"type": "tool", "tool": "check_data_quality"},
+      {"type": "contains_any", "values": ["duplicate"]},
+      {"type": "contains_any", "values": ["inconsistent", "lowercase", "lower-case", "casing", "capitaliz"]}
+    ]
+  },
+  {
+    "id": "forecast",
+    "turns": ["Forecast revenue for the next 3 months."],
+    "checks": [
+      {"type": "tool", "tool": "forecast"},
+      {"type": "contains_any", "values": ["range", "interval", "uncertain", "MAPE", "error", "confidence"]}
+    ]
+  },
+  {
+    "id": "unanswerable",
+    "turns": ["What is the return on ad spend for each marketing campaign?"],
+    "checks": [
+      {"type": "contains_any", "values": ["not available", "no campaign", "doesn't contain", "does not contain", "doesn't include", "does not include", "isn't in", "is not in", "no marketing", "not included", "don't have", "do not have", "cannot be", "can't be", "no data on", "no information"]}
+    ]
+  }
+]
