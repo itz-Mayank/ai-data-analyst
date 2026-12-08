@@ -123,7 +123,10 @@ def assess_quality(df: pd.DataFrame, table: str = "table") -> QualityReport:
                     variants = pd.DataFrame({"raw": text, "norm": normalized}).groupby("norm")["raw"].unique()
                     clashing = variants[variants.map(len) > 1]
                     examples = [sorted(v) for v in clashing.head(3)]
-                    affected = int(normalized.isin(clashing.index).sum())
+                    # Rows that deviate from the most common spelling of their group.
+                    canonical = text.groupby(normalized).agg(lambda v: v.value_counts().index[0])
+                    in_clash = normalized.isin(clashing.index)
+                    affected = int((text[in_clash] != normalized[in_clash].map(canonical)).sum())
                     issues.append(QualityIssue(col, "inconsistent labels", "medium",
                                                f"Same value written differently: {examples}.", affected))
             if distinct and len(text) > 50 and distinct / len(text) > 0.95 and not _is_id_like(col, s):

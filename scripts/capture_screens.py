@@ -55,13 +55,14 @@ def main() -> None:
     parser.add_argument("--ask", action="append", default=[], help="question(s) to ask (needs an LLM)")
     parser.add_argument("--video", action="store_true", help="record a demo video to docs/demo.webm")
     parser.add_argument("--prefix", default="")
+    parser.add_argument("--height", type=int, default=1700, help="window height (Streamlit scrolls internally)")
     args = parser.parse_args()
     SHOTS.mkdir(parents=True, exist_ok=True)
     video_dir = ROOT / "docs" / "_video"
 
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        ctx_kwargs = {"viewport": {"width": 1440, "height": 900}, "device_scale_factor": 1}
+        ctx_kwargs = {"viewport": {"width": 1440, "height": 900 if args.video else args.height}, "device_scale_factor": 1}
         if args.video:
             ctx_kwargs["record_video_dir"] = str(video_dir)
             ctx_kwargs["record_video_size"] = {"width": 1440, "height": 900}

@@ -135,3 +135,9 @@ def test_dashboard_roles_and_content(sample_tables):
     dash = build_dashboard(sales, "sales")
     assert len(dash.kpis) >= 3 and len(dash.charts) >= 3
     assert any("West" in line for line in dash.insights)
+
+
+def test_inconsistent_label_count_is_only_the_variants(sample_tables):
+    rep = assess_quality(sample_tables["sales"].df, "sales")
+    issue = next(i for i in rep.issues if i.check == "inconsistent labels")
+    assert issue.affected_rows == 9  # the planted mis-cased region labels

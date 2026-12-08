@@ -67,6 +67,14 @@ def _fmt(v: float) -> str:
     return f"{v:,.2f}".rstrip("0").rstrip(".")
 
 
+def _last_period_partial(dates: pd.Series, freq: str) -> bool:
+    """True when the data stops before the end of its last period (e.g. ends on the 10th of a month)."""
+    last = dates.max()
+    period_end = {"D": last.normalize(), "W": last + pd.offsets.Week(weekday=6, n=0),
+                  "MS": last + pd.offsets.MonthEnd(0)}.get(freq, last)
+    return last.normalize() < pd.Timestamp(period_end).normalize()
+
+
 def build_dashboard(df: pd.DataFrame, table: str) -> Dashboard:
     roles = infer_roles(df)
     dash = Dashboard(table=table, roles=roles)
@@ -83,7 +91,7 @@ def build_dashboard(df: pd.DataFrame, table: str) -> Dashboard:
         freq = _auto_freq(df[roles.date].dropna())
         ts = df.set_index(roles.date)[measure].resample(freq).sum().reset_index()
         ts.columns = ["period", measure]
-        last_full = ts.iloc[:-1] if len(ts) > 2 else ts
+        last_full = ts.iloc[:-1] if len(ts) > 2 and _last_period_partial(df[roles.date], freq) else ts
         if len(last_full) >= 2:
             cur, prev = float(last_full[measure].iloc[-1]), float(last_full[measure].iloc[-2])
             if prev:

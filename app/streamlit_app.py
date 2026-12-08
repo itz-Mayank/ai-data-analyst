@@ -140,7 +140,7 @@ with st.sidebar:
         c1, c2 = st.columns([5, 1])
         c1.markdown(f"`{info.name}`  \n<small>{info.rows:,} rows · {info.columns} cols</small>",
                     unsafe_allow_html=True)
-        if c2.button("✕", key=f"rm-{info.name}", help=f"Remove {info.name}"):
+        if c2.button("", icon=":material/close:", key=f"rm-{info.name}", help=f"Remove {info.name}"):
             catalog.remove_table(info.name)
             ss.loaded_files = {s for s in ss.loaded_files if not s[0].startswith(info.source_filename)}
             ss.dashboards = {}
@@ -274,10 +274,11 @@ with tab_ask:
             run_question(question)
             st.rerun()  # re-render from history so follow-ups keep a consistent layout
 
+names = catalog.table_names
+largest = names.index(max(names, key=lambda n: next(t.rows for t in catalog.tables if t.name == n)))
+
 with tab_dash:
-    names = catalog.table_names
-    sizes = {t.name: t.rows for t in catalog.tables}
-    table = st.selectbox("Table", names, index=names.index(max(names, key=lambda n: sizes[n])), key="dash-table")
+    table = st.selectbox("Table", names, index=largest, key="dash-table")
     cache = ss.setdefault("dashboards", {})
     key = (table, catalog.version)
     if key not in cache:
@@ -299,7 +300,7 @@ with tab_dash:
             st.plotly_chart(fig, width="stretch", key=f"dash-{table}-{i}", config={"displaylogo": False})
 
 with tab_quality:
-    table = st.selectbox("Table", catalog.table_names, key="dq-table")
+    table = st.selectbox("Table", names, index=largest, key="dq-table")
     rep = assess_quality(catalog.frame(table), table)
     c1, c2, c3 = st.columns(3)
     c1.metric("Quality score", f"{rep.score}/100")

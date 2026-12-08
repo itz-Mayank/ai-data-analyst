@@ -117,7 +117,7 @@ scripts/       generate_sample_data.py · capture_screens.py
 
 ```bash
 pip install -r requirements-dev.txt
-pytest -q          # 90 tests, offline: LLM providers are tested against fake SDK clients
+pytest -q          # 91 tests, offline: LLM providers are tested against fake SDK clients
 ruff check .
 ```
 
