@@ -4,17 +4,17 @@ Upload one or more CSV files and ask questions in plain English. The app answers
 
 Under the hood an LLM agent plans the analysis and calls tools: read-only SQL on DuckDB, charting, anomaly detection, forecasting and data-quality checks. The LLM never invents numbers.
 
-![CI](https://github.com/OWNER/ai-data-analyst/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/itz-Mayank/ai-data-analyst/actions/workflows/ci.yml/badge.svg)
 
 ## Demo
 
 <!-- DEMO -->
 
-| Ask: answer, chart, reasoning, SQL | Auto dashboard |
+| Auto dashboard | Data quality, with one-click safe fixes |
 |---|---|
-| ![Ask](docs/screenshots/ask_1.png) | ![Dashboard](docs/screenshots/dashboard.png) |
-| **Data quality, with one-click safe fixes** | **Anomaly detection with reasons** |
-| ![Data quality](docs/screenshots/data_quality.png) | ![Anomalies](docs/screenshots/ask_2.png) |
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Data quality](docs/screenshots/data_quality.png) |
+| **Ask: chat with example questions** | **Data: schema, join keys, preview** |
+| ![Ask](docs/screenshots/ask_empty.png) | ![Data](docs/screenshots/data.png) |
 
 ## Features
 
@@ -61,7 +61,7 @@ Pick the provider in the sidebar, or set `LLM_PROVIDER` in `.env`:
 |---|---|---|
 | **Anthropic Claude** (default) | `ANTHROPIC_API_KEY` | `claude-opus-5-5` with adaptive thinking, prompt caching and refusal fallbacks |
 | OpenAI | `OPENAI_API_KEY` | any tool-calling model, e.g. `gpt-4o-mini` |
-| Groq | `GROQ_API_KEY` | free tier, e.g. `llama-3.3-70b-versatile` |
+| Groq | `GROQ_API_KEY` | free tier, default `openai/gpt-oss-120b`; waits out the 8k tokens/min limit, so multi-step answers are slower |
 | Ollama (local, free) | `ollama pull qwen2.5:7b` | no key and no data leaves the machine; small models are less reliable at multi-step analysis |
 
 An API key can also be pasted into the sidebar. It is used only for that browser session and is never logged.
@@ -117,7 +117,7 @@ scripts/       generate_sample_data.py · capture_screens.py
 
 ```bash
 pip install -r requirements-dev.txt
-pytest -q          # 91 tests, offline: LLM providers are tested against fake SDK clients
+pytest -q          # 94 tests, offline: LLM providers are tested against fake SDK clients
 ruff check .
 ```
 

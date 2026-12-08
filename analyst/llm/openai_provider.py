@@ -8,6 +8,8 @@ lets the agent trim old turns.
 from __future__ import annotations
 
 import json
+import re
+import time
 from typing import Any
 
 import openai
@@ -23,6 +25,25 @@ from analyst.llm.base import (
 )
 from analyst.observability import Usage
 
+MAX_RATE_LIMIT_WAIT_S = 65.0
+
+
+def _retry_after_seconds(exc: openai.RateLimitError, default: float) -> float:
+    """Seconds to wait before retrying: the Retry-After header, else 'try again in 7.5s' in the message."""
+    wait = None
+    response = getattr(exc, "response", None)
+    header = response.headers.get("retry-after") if response is not None else None
+    if header:
+        try:
+            wait = float(header)
+        except ValueError:
+            wait = None
+    if wait is None:
+        match = re.search(r"try again in (?:(\d+)m)?([\d.]+)s", str(exc))
+        if match:
+            wait = int(match.group(1) or 0) * 60 + float(match.group(2))
+    return max(wait if wait is not None else default, 0.5) + 0.5
+
 
 class OpenAICompatibleProvider(LLMProvider):
     name = "openai"
@@ -36,6 +57,7 @@ class OpenAICompatibleProvider(LLMProvider):
         max_tokens: int = 4096,
         temperature: float = 0.1,
         max_history_chars: int = 60_000,
+        rate_limit_retries: int = 6,
         client: openai.OpenAI | None = None,
     ):
         self.model = model
@@ -43,9 +65,12 @@ class OpenAICompatibleProvider(LLMProvider):
         self.temperature = temperature
         self.trims_history = True
         self.max_history_chars = max_history_chars
+        self.rate_limit_retries = rate_limit_retries
         self.base_url = base_url
         if base_url and "11434" in base_url:
             self.name = "ollama"
+        elif base_url and "groq.com" in base_url:
+            self.name = "groq"
         self.client = client or openai.OpenAI(api_key=api_key or "not-needed-for-local", base_url=base_url,
                                               timeout=300.0, max_retries=2)
 
@@ -67,6 +92,30 @@ class OpenAICompatibleProvider(LLMProvider):
         return [{"type": "function", "function": {"name": t.name, "description": t.description,
                                                   "parameters": t.parameters}} for t in tools]
 
+    def _create_with_backoff(self, request: dict[str, Any]) -> Any:
+        """Open the stream, waiting out per-minute rate limits (free tiers such as Groq's 8k tokens/min are
+        hit within one multi-step question). Safe to retry: a 429 arrives before any output is streamed."""
+        for attempt in range(self.rate_limit_retries + 1):
+            try:
+                try:
+                    return self.client.chat.completions.create(**request)
+                except openai.BadRequestError:
+                    if "stream_options" not in request:
+                        raise
+                    request.pop("stream_options")  # some compatible servers reject it
+                    return self.client.chat.completions.create(**request)
+            except openai.RateLimitError as exc:
+                wait = _retry_after_seconds(exc, default=5.0 * (attempt + 1))
+                if wait > MAX_RATE_LIMIT_WAIT_S:  # a daily quota, not a per-minute one: waiting won't help
+                    detail = str(getattr(exc, "message", exc)).split(" Need more tokens?")[0]
+                    detail = re.sub(r" in organization `[^`]*`", "", detail)
+                    raise LLMError(f"The model provider's quota is used up ({detail[:300]}). "
+                                   "Pick another model in the sidebar or try later.") from exc
+                if attempt == self.rate_limit_retries:
+                    raise
+                time.sleep(wait)
+        raise AssertionError("unreachable")
+
     def complete(
         self,
         system: str,
@@ -85,11 +134,7 @@ class OpenAICompatibleProvider(LLMProvider):
             "stream_options": {"include_usage": True},
         }
         try:
-            try:
-                stream = self.client.chat.completions.create(**request)
-            except openai.BadRequestError:
-                request.pop("stream_options")  # some compatible servers reject it
-                stream = self.client.chat.completions.create(**request)
+            stream = self._create_with_backoff(request)
             text_parts: list[str] = []
             calls: dict[int, dict[str, str]] = {}
             finish = "stop"

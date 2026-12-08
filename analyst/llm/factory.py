@@ -12,7 +12,7 @@ DEFAULT_MODELS = {
     "anthropic": "claude-opus-5-5",
     "openai": "gpt-4o-mini",
     "ollama": "qwen2.5:7b",
-    "groq": "llama-3.3-70b-versatile",
+    "groq": "openai/gpt-oss-120b",
 }
 BASE_URLS = {
     "ollama": os.getenv("OLLAMA_BASE_URL", "http://localhost:11434/v1"),
@@ -45,5 +45,9 @@ def make_provider(
         default_model = settings.openai_model if provider == "openai" else DEFAULT_MODELS[provider]
         if provider == "ollama":
             default_model = os.getenv("OLLAMA_MODEL", default_model)
+        if provider == "groq":
+            # Groq's free tier allows 8k tokens/min, counting input plus the requested max_tokens.
+            return OpenAICompatibleProvider(model or default_model, api_key=key, base_url=base_url,
+                                            max_tokens=3000, max_history_chars=16_000)
         return OpenAICompatibleProvider(model or default_model, api_key=key, base_url=base_url)
     raise LLMError(f"Unknown LLM provider '{provider}'. Choose one of: {', '.join(PROVIDERS)}.")

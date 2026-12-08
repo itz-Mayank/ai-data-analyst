@@ -76,7 +76,7 @@ def main() -> int:
     parser.add_argument("--provider", default=get_settings().llm_provider)
     parser.add_argument("--model", default=None)
     parser.add_argument("--cases", default="", help="comma-separated case ids (default: all)")
-    parser.add_argument("--out", default=str(ROOT / "evals" / "results"))
+    parser.add_argument("--out", default=str(ROOT / "evals" / "results"), help="directory for the JSON report")
     args = parser.parse_args()
 
     cases = json.loads(CASES.read_text(encoding="utf-8"))
@@ -127,7 +127,7 @@ def main() -> int:
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     path = out / f"eval-{provider.name}-{stamp}.json"
     path.write_text(json.dumps({"summary": summary, "results": results}, indent=2), encoding="utf-8")
-    print(f"Saved {path.relative_to(ROOT)}")
+    print(f"Saved {path.resolve()}")
     return 0 if n_pass == len(results) else 1
 
 

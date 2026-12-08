@@ -146,3 +146,70 @@ def test_openai_text_answer_streams():
     got = []
     resp = OpenAICompatibleProvider("m", client=_FakeOpenAI(chunks)).complete("s", [], TOOLS, on_text=got.append)
     assert resp.text == "Hello world" and got == ["Hello ", "world"] and resp.stop_reason == "end_turn"
+
+
+def _rate_limit_error(retry_after: str | None = None, message: str = "Rate limit reached"):
+    import httpx2 as httpx
+    import openai
+
+    headers = {"retry-after": retry_after} if retry_after else {}
+    response = httpx.Response(429, headers=headers, request=httpx.Request("POST", "https://x/v1/chat/completions"))
+    return openai.RateLimitError(message, response=response, body=None)
+
+
+def test_openai_waits_out_rate_limits(monkeypatch):
+    import analyst.llm.openai_provider as mod
+
+    slept = []
+    monkeypatch.setattr(mod.time, "sleep", slept.append)
+    chunks = [_chunk(content="ok"), _chunk(finish="stop")]
+    fake = _FakeOpenAI(chunks)
+    real_create = fake.chat.completions.create
+    errors = [_rate_limit_error("2"), _rate_limit_error(message="Please try again in 1m3.5s.")]
+
+    def flaky_create(**kwargs):
+        if errors:
+            raise errors.pop(0)
+        return real_create(**kwargs)
+
+    fake.chat.completions.create = flaky_create
+    p = OpenAICompatibleProvider("m", base_url="https://api.groq.com/openai/v1", client=fake)
+    assert p.complete("s", [], TOOLS).text == "ok"
+    assert p.name == "groq" and slept == [2.5, 64.0]
+
+
+def test_openai_gives_up_after_retries(monkeypatch):
+    import pytest
+
+    import analyst.llm.openai_provider as mod
+    from analyst.llm.base import LLMError
+
+    monkeypatch.setattr(mod.time, "sleep", lambda s: None)
+    fake = _FakeOpenAI([])
+
+    def always_limited(**kwargs):
+        raise _rate_limit_error("1")
+
+    fake.chat.completions.create = always_limited
+    with pytest.raises(LLMError, match="Rate limited"):
+        OpenAICompatibleProvider("m", client=fake, rate_limit_retries=2).complete("s", [], TOOLS)
+
+
+def test_openai_daily_quota_fails_fast(monkeypatch):
+    import pytest
+
+    import analyst.llm.openai_provider as mod
+    from analyst.llm.base import LLMError
+
+    slept = []
+    monkeypatch.setattr(mod.time, "sleep", slept.append)
+    fake = _FakeOpenAI([])
+
+    def quota(**kwargs):
+        raise _rate_limit_error(message="Rate limit reached in organization `org_x` on tokens per day (TPD). "
+                                        "Please try again in 7m7.2s. Need more tokens? Upgrade")
+
+    fake.chat.completions.create = quota
+    with pytest.raises(LLMError, match="quota is used up") as info:
+        OpenAICompatibleProvider("m", client=fake).complete("s", [], TOOLS)
+    assert slept == [] and "org_x" not in info.value.user_message and "Upgrade" not in info.value.user_message
