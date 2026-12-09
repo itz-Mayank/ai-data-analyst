@@ -11,6 +11,7 @@ The --ask flow needs a working LLM provider configured in the environment (it ty
 from __future__ import annotations
 
 import argparse
+import re
 import shutil
 import time
 from pathlib import Path
@@ -35,7 +36,8 @@ def wait_idle(page: Page, timeout: float = 240) -> None:
 
 
 def click_tab(page: Page, label: str) -> None:
-    page.get_by_role("tab", name=label).click()
+    # Tab names start with an icon ligature, so match the label at the end of the name.
+    page.get_by_role("tab", name=re.compile(rf"{re.escape(label)}$")).click()
     wait_idle(page)
     page.wait_for_timeout(1200)  # let Plotly finish drawing
 
@@ -76,17 +78,17 @@ def main() -> None:
             wait_idle(page)
 
         if args.ask:
-            click_tab(page, "💬 Ask")
+            click_tab(page, "Ask")
             for i, q in enumerate(args.ask, 1):
                 ask(page, q)
                 page.screenshot(path=str(SHOTS / f"{args.prefix}ask_{i}.png"), full_page=True)
             if args.video:
-                for tab in ("📈 Dashboard", "🩺 Data quality"):
+                for tab in ("Dashboard", "Data quality"):
                     click_tab(page, tab)
                     page.wait_for_timeout(1500)
         else:
-            for tab, name in [("📈 Dashboard", "dashboard"), ("🩺 Data quality", "data_quality"), ("🗂️ Data", "data"),
-                              ("💬 Ask", "ask_empty")]:
+            for tab, name in [("Dashboard", "dashboard"), ("Data quality", "data_quality"), ("Data", "data"),
+                              ("Ask", "ask_empty")]:
                 click_tab(page, tab)
                 page.screenshot(path=str(SHOTS / f"{args.prefix}{name}.png"), full_page=True)
         ctx.close()

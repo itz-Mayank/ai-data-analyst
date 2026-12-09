@@ -46,7 +46,7 @@ EXAMPLES = [
 
 settings = get_settings()
 setup_logging(settings.log_dir, settings.log_level)
-st.set_page_config(page_title="AI Data Analyst", page_icon="📊", layout="wide")
+st.set_page_config(page_title="AI Data Analyst", page_icon=":material/analytics:", layout="wide")
 
 st.markdown(
     """
@@ -109,7 +109,7 @@ def load_samples() -> None:
 
 # ----- sidebar -------------------------------------------------------------------------------------------
 with st.sidebar:
-    st.markdown("## 📊 AI Data Analyst")
+    st.markdown("## :material/analytics: AI Data Analyst")
     st.caption("Upload CSVs, ask questions in plain English, get answers with SQL, charts and reasoning.")
 
     st.markdown("#### 1 · Data")
@@ -134,7 +134,8 @@ with st.sidebar:
         load_samples()
         st.rerun()
     for level, msg in ss.load_messages[-6:]:
-        getattr(st, level)(msg, icon={"success": "✅", "warning": "⚠️", "error": "🚫"}[level])
+        getattr(st, level)(msg, icon={"success": ":material/check_circle:", "warning": ":material/warning:",
+                                       "error": ":material/error:"}[level])
 
     for info in catalog.tables:
         c1, c2 = st.columns([5, 1])
@@ -212,7 +213,8 @@ if catalog.is_empty():
         st.rerun()
     st.stop()
 
-tab_ask, tab_dash, tab_quality, tab_data = st.tabs(["💬 Ask", "📈 Dashboard", "🩺 Data quality", "🗂️ Data"])
+tab_ask, tab_dash, tab_quality, tab_data = st.tabs([":material/chat: Ask", ":material/dashboard: Dashboard",
+                                                    ":material/health_and_safety: Data quality", ":material/table_view: Data"])
 
 
 def run_question(question: str) -> None:
@@ -238,9 +240,9 @@ def run_question(question: str) -> None:
             elif ev.kind == "tool_start":
                 purpose = ev.data.get("purpose") or ev.data["tool"]
                 status.update(label=f"{purpose[:80]}")
-                status.markdown(f"⏳ `{ev.data['tool']}` - {purpose}")
+                status.markdown(f":blue[:material/progress_activity:] `{ev.data['tool']}` - {purpose}")
             elif ev.kind == "tool_end":
-                icon = "✅" if ev.data["ok"] else "⚠️"
+                icon = ":green[:material/check_circle:]" if ev.data["ok"] else ":orange[:material/warning:]"
                 status.markdown(f"{icon} {ev.data['summary']} · {ev.data['duration_ms']:.0f} ms")
 
         turn = agent.ask(question, on_event=on_event)

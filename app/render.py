@@ -59,7 +59,7 @@ def render_turn(turn: AgentTurn, key: str) -> None:
         if not turn.steps:
             st.caption("Answered without tools.")
         for i, s in enumerate(turn.steps, 1):
-            icon = "✅" if s.ok else "⚠️"
+            icon = ":green[:material/check_circle:]" if s.ok else ":orange[:material/warning:]"
             purpose = f" - {s.purpose}" if s.purpose else ""
             st.markdown(f"{icon} **{i}. `{s.tool}`**{purpose}  \n<small>{s.summary} · {s.duration_ms:.0f} ms</small>",
                         unsafe_allow_html=True)
